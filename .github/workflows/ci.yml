@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Import project assets
+        run: godot --headless --path . --import
+
+      - name: Run smoke tests
+        run: godot --headless --path . res://tests/test_runner.tscn
+
+      - name: Main menu smoke test
+        run: godot --headless --path . --quit res://Scenes/ui/mainMenu/mainMenu.tscn
