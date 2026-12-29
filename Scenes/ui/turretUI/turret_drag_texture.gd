@@ -40,8 +40,10 @@ func check_can_drop():
 	failed_drop()
 
 func build():
-	Globals.currentMap.gold -= Data.turrets[turretType]["cost"]
-	placeholder.build()
+	if Globals.currentMap.spend_gold(Data.turrets[turretType]["cost"]):
+		placeholder.build()
+	else:
+		failed_drop()
 
 func failed_drop():
 	if placeholder:

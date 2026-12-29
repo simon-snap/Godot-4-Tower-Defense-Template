@@ -31,7 +31,7 @@ func set_props():
 
 func _on_upgrade_button_pressed():
 	if check_can_upgrade():
-		Globals.currentMap.gold -= get_upgrade_price()
+		Globals.currentMap.spend_gold(get_upgrade_price())
 		turret.upgrade_turret()
 		check_can_upgrade()
 
@@ -55,7 +55,7 @@ func check_can_upgrade(_new_gold=0):
 
 func _on_sell_button_pressed():
 	queue_free()
-	Globals.currentMap.gold += get_sell_price()
+	Globals.currentMap.earn_gold(get_sell_price())
 	turret.queue_free()
 
 func _on_close_button_pressed():

@@ -5,15 +5,18 @@ var ray_enabled := false
 var ray_extension := 0.0
 
 var ray_length := 400.0
-var ray_duration := 2.0
+var ray_duration := 2.0:
+	set(value):
+		ray_duration = value
+		$RayDuration.wait_time = value
 
 func _process(delta):
 	super._process(delta)
 	if ray_enabled and ray_extension < 1.0:
-		ray_extension += 0.1
+		ray_extension += 6.0 * delta
 		activate_ray(ray_extension)
 	if not ray_enabled and ray_extension > 0:
-		ray_extension -= 0.01
+		ray_extension -= 0.6 * delta
 		deactivate_ray(ray_extension)
 
 func attack():

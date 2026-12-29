@@ -72,10 +72,11 @@ func _on_detection_area_area_exited(area):
 func try_get_closest_target():
 	if not deployed:
 		return
-	var closest = 1000
+	var closest := INF
 	var closest_area = null
 	for area in $DetectionArea.get_overlapping_areas():
-		var dist = area.position.distance_to(position)
+		var enemy = area.get_parent()
+		var dist = enemy.global_position.distance_to(global_position)
 		if dist < closest:
 			closest = dist
 			closest_area = area

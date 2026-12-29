@@ -10,7 +10,6 @@ var map_type := "":
 var difficulty := {}
 var spawnable_enemies := []
 var max_waves := 3
-var special_waves := {}
 var wave_spawn_count := 10
 
 var current_wave_spawn_count := 0

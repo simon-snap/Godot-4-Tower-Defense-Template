@@ -7,8 +7,6 @@ var enemy_type := "":
 		for stat in Data.enemies[val]["stats"].keys():
 			set(stat, Data.enemies[val]["stats"][stat])
 
-enum State {walking, damaged}
-var state = State.walking
 var goldYield := 10.0
 var hp := 10.0
 var baseDamage := 5.0
@@ -19,18 +17,18 @@ var is_destroyed := false
 func _ready():
 	add_to_group("enemy")
 
-func _process(_delta):
-	if state == State.walking:
-		#Move
-		progress_ratio += 0.0005 * speed
-		if progress_ratio == 1:
-			finished_path()
-			return
-		#Flip
-		var angle = int(rotation_degrees) % 360
-		if angle > 180:
-			angle -= 360
-		$Sprite2D.flip_v = abs(angle) > 90
+func _process(delta):
+	#Move. 0.03 progress/s at speed 1.0 preserves the original 60fps tune
+	#(0.0005 per frame) while staying frame-rate independent.
+	progress_ratio += 0.03 * speed * delta
+	if progress_ratio >= 1.0:
+		finished_path()
+		return
+	#Flip
+	var angle = int(rotation_degrees) % 360
+	if angle > 180:
+		angle -= 360
+	$Sprite2D.flip_v = abs(angle) > 90
 
 func finished_path():
 	if is_destroyed:
@@ -48,7 +46,7 @@ func get_damage(damage):
 	if hp <= 0:
 		is_destroyed = true
 		spawner.enemy_destroyed()
-		Globals.currentMap.gold += goldYield
+		Globals.currentMap.earn_gold(goldYield)
 		queue_free()
 
 func damage_animation():

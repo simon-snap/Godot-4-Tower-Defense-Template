@@ -14,8 +14,8 @@ var pierce: int = 1
 var time: float = 1.0
 
 func _process(delta):
-	if target:
-		if not direction: 
+	if target != null:
+		if direction == Vector2.ZERO:
 			direction= (target - position).normalized()
 		position += direction * speed * delta
 

@@ -5,6 +5,8 @@ var bulletPierce := 1
 
 func attack():
 	if is_instance_valid(current_target):
+		# Non-homing by design: the bullet flies toward a snapshot of the
+		# target position taken at fire time and misses moving targets.
 		var projectileScene := preload("res://Scenes/turrets/projectileTurret/bullet/bulletBase.tscn")
 		var projectile := projectileScene.instantiate()
 		projectile.bullet_type = Data.turrets[turret_type]["bullet"]

@@ -50,7 +50,7 @@ const turrets := {
 			"damage": 0.5,
 			"attack_speed": 0.5,
 			"attack_range": 300.0,
-			"ray_duration": 1.0,
+			"ray_duration": 2.0,
 			"ray_length": 300.0,
 		},
 		"upgrades": {
@@ -163,7 +163,6 @@ const maps := {
 			"difficulty": {"initial": 2.0, "increase": 1.5, "multiplies": true},
 			"max_waves": 10,
 			"wave_spawn_count": 10,
-			"special_waves": {},
 			},
 	},
 	"map2": {
@@ -177,7 +176,6 @@ const maps := {
 			"difficulty": {"initial": 1.0, "increase": 1.2, "multiplies": true},
 			"max_waves": 10,
 			"wave_spawn_count": 10,
-			"special_waves": {},
 			},
 	}
 }
